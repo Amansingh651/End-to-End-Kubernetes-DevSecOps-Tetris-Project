@@ -26,3 +26,7 @@ crash.log
 
 # Trivy security scan reports
 trivy-report.*
+
+# Local monitoring configuration (may contain credentials)
+grafana-values.yaml
+prometheus-values.yaml
