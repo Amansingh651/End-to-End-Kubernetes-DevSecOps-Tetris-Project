@@ -14,11 +14,10 @@ ENV NODE_OPTIONS=--openssl-legacy-provider
 RUN npm run build
 
 # Stage 2: Serve the production build using Nginx
-FROM nginx:alpine
-
-RUN apk update && apk upgrade --no-cache
+FROM nginxinc/nginx-unprivileged:alpine
 
 COPY --from=builder /app/build /usr/share/nginx/html
-EXPOSE 80
+RUN sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+EXPOSE 8080
 
 CMD ["nginx", "-g", "daemon off;"]
